@@ -26,6 +26,7 @@ export type ProbeState = {
   libraryHasFix: boolean;
   libraryClassFound: boolean;
   autorun: boolean;
+  demo: boolean;
   events: ProbeEvent[];
 };
 
@@ -36,6 +37,7 @@ type ProbeModule = {
     simulate?: boolean;
     status?: AuthStatus;
     blockFixes?: boolean;
+    forwardPrompts?: boolean;
   }): void;
   simulateAuthorizationChange(status: AuthStatus): void;
   simulateFix(latitude: number, longitude: number): void;

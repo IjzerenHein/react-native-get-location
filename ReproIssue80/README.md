@@ -79,3 +79,27 @@ authorization status, who requested authorization, and app state changes.
 
 - **7.0.3:** the system prompt appears and the app shows "Issue #80 REPRODUCED".
 - **PR #81:** no prompt, and the request ends with `UNAUTHORIZED`.
+
+## 3. Screen-recorded demo
+
+```sh
+npm run use-lib -- 7.0.3 && npm run record:demo -- recordings/bug.mp4
+npm run use-lib -- fix   && npm run record:demo -- recordings/fixed.mp4
+```
+
+The script launches the app with `-demo YES` on a dedicated simulator named `ReproIssue80`. It
+creates that simulator if needed and reboots it before every recording, so no alert from an earlier
+run is left on screen. The demo screen narrates one run of the issue #80 scenario.
+
+What is real in the recording:
+
+- The library's native code runs unchanged.
+- The app really goes to the background (the script opens Settings) and comes back.
+- The real permission is reset to "not determined" first. The library's prompt request is
+  forwarded to iOS, so if the library asks, the **real system prompt** appears.
+
+What is simulated: the "Allow Once" grant and its expiry. A script can't tap "Allow Once" or decide
+when iOS revokes the grant.
+
+- **7.0.3:** the iOS location prompt appears when the user returns to the app.
+- **PR #81:** no prompt, and the request ends with `UNAUTHORIZED`.

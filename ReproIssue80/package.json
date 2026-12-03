@@ -7,13 +7,14 @@
     "lint": "eslint .",
     "start": "react-native start",
     "use-lib": "./scripts/use-lib.sh",
-    "verify:sim": "./scripts/verify-sim.sh"
+    "verify:sim": "./scripts/verify-sim.sh",
+    "record:demo": "./scripts/record-demo.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.88.1",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "react-native-get-location": "7.0.3",
+    "react-native-get-location": "^7.0.3",
     "react-native-safe-area-context": "^5.5.2"
   },
   "devDependencies": {

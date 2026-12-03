@@ -19,6 +19,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import GetLocation from 'react-native-get-location';
 
 import { Probe, ProbeState } from './src/probe';
+import { Demo } from './src/Demo';
 import { runScenarios, ScenarioResult, track, Tracked } from './src/scenarios';
 
 const libVersion: string =
@@ -42,6 +43,17 @@ function usePolledState(intervalMs = 400) {
 export default function App() {
   const [tab, setTab] = useState<'sim' | 'real'>('sim');
   const state = usePolledState();
+
+  if (state?.demo) {
+    return (
+      <SafeAreaProvider>
+        <StatusBar barStyle="dark-content" />
+        <SafeAreaView style={styles.root}>
+          <Demo state={state} />
+        </SafeAreaView>
+      </SafeAreaProvider>
+    );
+  }
 
   return (
     <SafeAreaProvider>

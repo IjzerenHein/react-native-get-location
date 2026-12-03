@@ -25,6 +25,7 @@ static NSString *const kLibraryDelegateClass = @"RNGLLocationRequest";
 static BOOL gSimEnabled = NO;
 static CLAuthorizationStatus gSimStatus = kCLAuthorizationStatusNotDetermined;
 static BOOL gBlockFixes = YES;
+static BOOL gForwardPrompts = NO; // simulation: still show the real system prompt (for the demo video)
 
 static NSHashTable<CLLocationManager *> *gManagers;        // every manager with a delegate (weak)
 static NSHashTable<CLLocationManager *> *gStartedManagers; // library managers that started updates (weak)
@@ -106,8 +107,8 @@ static void InstallSwizzles(void) {
       } else {
         LogEvent(@"LIB_PROMPT", @"library called requestWhenInUseAuthorization");
       }
-      if (gSimEnabled) {
-        return; // simulation: never show a real prompt
+      if (gSimEnabled && !gForwardPrompts) {
+        return; // simulation: no real prompt unless forwarding (demo)
       }
     } else if (self == gProbeManager) {
       gAppPromptCount++;
@@ -216,6 +217,7 @@ RCT_EXPORT_METHOD(getState:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseR
     @"libraryHasFix" : @(LibraryHasFix()),
     @"libraryClassFound" : @(NSClassFromString(kLibraryDelegateClass) != nil),
     @"autorun" : @([[NSUserDefaults standardUserDefaults] boolForKey:@"autorun"]),
+    @"demo" : @([[NSUserDefaults standardUserDefaults] boolForKey:@"demo"]),
     @"events" : events,
   });
 }
@@ -235,6 +237,7 @@ RCT_EXPORT_METHOD(configure:(NSDictionary *)options) {
   if (options[@"simulate"] != nil) gSimEnabled = [options[@"simulate"] boolValue];
   if (options[@"status"] != nil) gSimStatus = StatusFromName(options[@"status"]);
   if (options[@"blockFixes"] != nil) gBlockFixes = [options[@"blockFixes"] boolValue];
+  if (options[@"forwardPrompts"] != nil) gForwardPrompts = [options[@"forwardPrompts"] boolValue];
   LogEvent(@"CONFIG", [NSString stringWithFormat:@"simulate=%d status=%@ blockFixes=%d", gSimEnabled,
                                                  StatusName(gSimStatus), gBlockFixes]);
 }
